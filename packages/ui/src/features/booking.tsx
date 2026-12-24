@@ -4,6 +4,7 @@ import { api, errorText, money } from '../api';
 import type { Place, Quote, QuoteResult, Ride, User } from '../types';
 import { LocationChoice, PlaceInput } from './places';
 import { Login } from './authentication';
+import { RouteMap } from './maps';
 import { Shell, useSession } from '../components';
 import { createQuotePayload } from '../quote-payload.mjs';
 import { MapPin, Navigation } from 'lucide-react';
@@ -35,7 +36,8 @@ export function Booking() {
   function editRoute() { sessionStorage.removeItem(DRAFT); setRoute(null); setResult(null); setSelected(null); setError(''); setStep('choose'); }
   return <Shell user={user}><main className="content"><h1>{step === 'done' ? 'Request received' : 'Your Mileway ride'}</h1>{!route ? <RouteSearch /> : <div className="booking-layout">
     <section className="booking-route" aria-label="Route summary">
-      <div className="booking-route-heading"><h2>Your route</h2><button className="secondary" type="button" onClick={editRoute}>Edit route</button></div>
+      <div className="booking-route-heading"><h2>Your route</h2><button className="secondary" type="button" onClick={editRoute}>Adjust pickup or destination</button></div>
+      {result && <RouteMap pickup={route.pickup} dropoff={route.dropoff} polyline={result.encodedPolyline} />}
       <dl className="route-summary">
         <div><dt><MapPin size={20} aria-hidden="true" />Pickup</dt><dd>{route.pickup.address}</dd></div>
         <div><dt><Navigation size={20} aria-hidden="true" />Destination</dt><dd>{route.dropoff.address}</dd></div>

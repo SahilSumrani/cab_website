@@ -4,6 +4,7 @@ import { registerQuotesRoutes } from './routes/quotes.js';
 import { registerRidesRoutes } from './routes/rides.js';
 import { registerAdminRoutes } from './routes/admin.js';
 import { registerDriverRoutes } from './routes/driver.js';
+import { registerOperationsRoutes } from './routes/operations.js';
 
 import { registerPlaceRoutes } from './routes/places.js';
 import express from 'express';
@@ -40,6 +41,7 @@ registerQuotesRoutes(api,{sent});
 registerRidesRoutes(api,{customer,text,idParam,pagination,sent,active,expire,visibleRide,transition,rideSelect});
 registerAdminRoutes(api,{customer,admin,driver,text,idParam,pagination,sent,active,trackable,expire,transition,rideSelect});
 registerDriverRoutes(api,{driver,idParam,pagination,sent,active,trackable,transition,rideSelect});
+registerOperationsRoutes(api,{admin,sent,q,redis});
 app.get('/webhooks/meta',(req,res)=>{if(req.query['hub.mode']==='subscribe'&&process.env.META_WEBHOOK_VERIFY_TOKEN&&safeEqual(req.query['hub.verify_token'],process.env.META_WEBHOOK_VERIFY_TOKEN))return res.type('text').send(String(req.query['hub.challenge']||''));res.sendStatus(403)});
 app.post('/webhooks/meta',express.raw({type:'application/json',limit:'128kb'}),(req,res)=>{const secret=process.env.META_APP_SECRET;if(!secret||!Buffer.isBuffer(req.body))return res.sendStatus(403);const sig='sha256='+createHmac('sha256',secret).update(req.body).digest('hex');if(!safeEqual(sig,req.get('x-hub-signature-256')))return res.sendStatus(403);res.sendStatus(200)});
 app.use((req,res)=>res.status(404).json({error:'Not found'}));

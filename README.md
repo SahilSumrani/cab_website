@@ -45,4 +45,4 @@ Approved pricing, provider configuration and production validation remain requir
 
 Run `npm install` with the root workspace lockfile, then `npm run dev:rider` (3000), `npm run dev:driver` (3001), or `npm run dev:admin` (3002). `npm run typecheck` checks the shared TypeScript UI. Existing `npm run dev` / `npm run build` target the retained Vite frontend. See [Vercel guidance](docs/public/VERCEL.md) and [security notes](SECURITY.md).
 
-Third-party Ola vehicle PNGs are excluded pending redistribution permission or replacement. Required service-area source attribution remains under backend/data/service-areas/. No project-wide open-source licence has been selected by the owner.
+The rider booking UI currently includes the five user-supplied Ola vehicle PNGs. They are third-party artwork; obtain reuse rights or replace them before a commercial launch. Required service-area source attribution remains under backend/data/service-areas/. No project-wide open-source licence has been selected by the owner.

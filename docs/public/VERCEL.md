@@ -35,9 +35,9 @@ The current Express/Socket.IO API is designed as a long-running service with Pos
 ## Known blockers
 
 - Next.js migration is incomplete. backend/ remains the API source; frontend/ and Vite are retained for working-feature recovery and regression tests.
-- Some new UI controls call missing health/report/notification/reverse-geocoding/online-location endpoints. Existing tests do not establish full Next.js end-to-end parity.
+- Admin report and health summaries, an explicit unavailable notification status, and online driver location are implemented. Reverse geocoding for map pin pickup adjustment and push delivery are not implemented. Existing tests do not establish full Next.js end-to-end parity.
 - Google authorization, approved tariffs, MSG91 template configuration, push delivery, Supabase/production database setup and payment infrastructure need validation.
-- Vehicle PNGs from Ola are deliberately excluded from public source pending rights clearance or owned replacements. Vehicle images will be missing from a clean checkout until that is resolved.
+- The five Ola vehicle PNGs are now included in the rider project's public assets at the user's request. Commercial redistribution rights have not been verified; replace them or secure rights before launch.
 - No 5k/10k capacity claim is made. Security, physical-device, load/failover and backup-restore checks remain required.
 
 No deployment, billing changes or live OTP/booking is needed to prepare this repository.
