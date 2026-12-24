@@ -12,7 +12,21 @@ Create separate Vercel projects later, using the Next.js preset:
 | Driver | apps/driver-web | npm run build |
 | Admin | apps/admin-web | npm run build |
 
-Install with the committed root npm workspace lockfile. Shared source is in packages/ui; ensure files outside each project's root are included in the build. Do not use the repository-root build command for a Next.js deployment: it currently builds the retained Vite frontend.
+Use the committed repository-root npm workspace lockfile. For the rider preview, use these settings:
+
+- Framework preset: Next.js.
+- Root directory: `apps/rider-web`.
+- Include source files outside the Root Directory: enabled (shared UI, root lockfile and build runner live outside the app).
+- Install command, executed from the app root: `cd ../.. && npm ci --include=dev --workspaces --include-workspace-root`.
+- Build command: `npm run build` (executed in `apps/rider-web`).
+- Output directory: leave the Next.js default; do not set `dist`.
+- Node.js: 24.x, matching the tested local runtime; the backend image remains separate.
+
+Do not set an install override using `--omit=dev`, `--production`, `NPM_CONFIG_PRODUCTION=true` or `NPM_CONFIG_OMIT=dev`. Build tooling is needed even for production builds. The explicit `--include=dev` command keeps those tools in the install. Each app declares its PostCSS plugin and TypeScript build tools; `packages/ui` declares Tailwind because its CSS imports it. The lockfile contains those workspace declarations. No new package versions are introduced by this fix.
+
+For driver/admin projects use their root directories in the table with the same root-relative install command. Do not use the repository-root `npm run build` for a Next.js deployment: that command still targets Vite. After the reviewed fix is eventually pushed, use a fresh Vercel build without reusing the failed install cache. No Vercel settings were changed or deployment triggered during local repair.
+
+Local validation uses already installed dependencies. A clean `npm ci` reproduction was deliberately not executed under the no-install/no-download instruction; a fresh hosted install still needs verification later.
 
 API_INTERNAL_URL must point to a separately hosted, trusted HTTPS backend. Its current localhost fallback will not work on Vercel. Do not put Google server, MSG91, database, Redis, session or push private credentials into NEXT_PUBLIC_* variables. Configure private backend variables only on the backend host.
 
