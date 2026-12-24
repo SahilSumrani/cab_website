@@ -37,5 +37,6 @@ backend/data/service-areas/before-enable.json
 .vercel/
 coverage/
 
-# Third-party Ola PNGs: keep local pending redistribution permission/replacement.
+# Third-party Ola PNGs: publish only the rider vehicle assets requested for this demo.
 **/public/vehicles/*.png
+!apps/rider-web/public/vehicles/*.png
