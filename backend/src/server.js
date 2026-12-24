@@ -7,6 +7,7 @@ import { registerDriverRoutes } from './routes/driver.js';
 import { registerOperationsRoutes } from './routes/operations.js';
 
 import { registerPlaceRoutes } from './routes/places.js';
+import { mutationSourceAllowed } from './security.js';
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
@@ -26,7 +27,7 @@ app.get('/health/ready',async(_,res)=>{await q('SELECT 1');await redis.ping();re
 const api=express.Router();
 app.use('/api/v1',api);
 api.use(rate('global',240,60));
-api.use((req,res,next)=>{res.set('Cache-Control','no-store');if(!['GET','HEAD','OPTIONS'].includes(req.method)){if(req.get('origin')&&!allowedOrigins.has(req.get('origin')))fail(403,'Origin rejected');if(req.get('x-cab-request')!=='1')fail(403,'Required request header missing');}next()});
+api.use((req,res,next)=>{res.set('Cache-Control','no-store');if(!['GET','HEAD','OPTIONS'].includes(req.method)){if(!mutationSourceAllowed(req.get('origin'),req.get('sec-fetch-site'),allowedOrigins))fail(403,'Origin rejected');if(req.get('x-cab-request')!=='1')fail(403,'Required request header missing');}next()});
 api.use(express.json({limit:'32kb'}));
 const customer=auth('customer'),admin=auth('admin'),driver=auth('driver');
 const text=(max)=>z.string().trim().min(1).max(max);
