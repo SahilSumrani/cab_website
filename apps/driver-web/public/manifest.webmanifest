@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Mileway — Delhi NCR rides",
+  "short_name": "Mileway",
+  "description": "Search a route and manage your Mileway ride requests.",
+  "lang": "en-IN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#146c55",
+  "icons": [
+    {"src":"/app-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "mileway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "backend:start": "npm --prefix backend start",
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check-js.mjs frontend/src backend/src && npm test && npm run build",
+    "dev:rider": "npm run dev --workspace @mileway/rider-web",
+    "dev:driver": "npm run dev --workspace @mileway/driver-web",
+    "dev:admin": "npm run dev --workspace @mileway/admin-web",
+    "build:next": "npm run build --workspaces --if-present",
+    "typecheck": "tsc -p packages/ui/tsconfig.json --noEmit",
+    "audit:staged": "node scripts/audit-staged.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/google.maps": "^3.67.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^21.0.4",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^6.3.5"
+  },
+  "dependencies": {
+    "lucide": "^1.96.0",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io-client": "^4.8.4"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}

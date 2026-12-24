@@ -1,0 +1,41 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example
+backend/.env
+*.log
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local-only project notes and source recovery copies; preserve on disk.
+.impeccable/
+CODE_AUDIT.txt
+PROJECT_STRUCTURE.txt
+PRODUCT.md
+DESIGN.md
+docs/*
+!docs/public/
+docs/public/**
+!docs/public/*.md
+
+# Local dumps, backups, credentials and archives never belong in this public repo.
+backups/
+*.dump
+*.sql.gz
+*.zip
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*
+*service-account*.json
+backend/data/service-areas/before-enable.json
+.vercel/
+coverage/
+
+# Third-party Ola PNGs: keep local pending redistribution permission/replacement.
+**/public/vehicles/*.png

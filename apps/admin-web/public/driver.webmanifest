@@ -1,0 +1,13 @@
+{
+  "id": "/driver/",
+  "name": "Mileway Driver",
+  "short_name": "Mileway Driver",
+  "description": "Manage Mileway assignments. Active location sharing requires this app to remain visible.",
+  "lang": "en-IN",
+  "start_url": "/driver/",
+  "scope": "/driver/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#146c55",
+  "icons": [{"src":"/app-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

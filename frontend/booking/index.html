@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f3ee" />
+  <meta name="description" content="Book your Delhi NCR cab with Mileway. Check a route estimate before confirming your ride." />
+  <title>Mileway — Review your ride</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+<link rel="stylesheet" href="/src/redesign.css"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/app-icon.svg" type="image/svg+xml"></head>
+<body class="booking-page">  <header class="nav wrap">
+    <a class="brand" href="/#top" aria-label="Mileway home"><span class="brand-mark">m.</span><span>mileway<span class="brand-period">.</span></span></a>
+    <nav class="nav-links"><a href="/#how">How it works</a><a href="/#why">Why Mileway</a><a href="/#help">Help</a><a href="/profile/">My rides</a></nav>
+    <div class="nav-actions"><button class="text-button" id="loginNav">Log in</button><a class="button button-dark nav-book" href="#book">Book a ride <span></span></a><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button></div>
+  </header>
+
+<main><div class="section-wrap"><h1>Plan your ride</h1><p>Choose your route, compare estimates and review your request.</p></div>    <section class="booking-section" id="book"><div class="wrap booking-wrap">
+      <div class="section-kicker"><span>01</span> LET’S GET YOU THERE</div>
+      <div class="booking-heading"><div><h2>Where to?</h2><p>Book a local cab</p></div><div class="booking-trust"><span>Delhi NCR rides</span></div></div>
+      <div class="booking-card">
+        <div class="trip-form">
+          <div class="location-fields"><span class="route-rail"><i></i><b></b><i></i></span>
+            <label class="location-field"><span class="field-label">Pickup location</span><input id="pickupInput" autocomplete="off" placeholder="Where should we pick you up?" /><span class="location-pin pickup-pin">⌖</span><div class="suggestions" id="pickupSuggestions"></div></label>
+            <div class="field-divider"></div>
+            <label class="location-field"><span class="field-label">Destination</span><input id="dropoffInput" autocomplete="off" placeholder="Where are you headed?" /><span class="location-pin drop-pin">⌖</span><div class="suggestions" id="dropoffSuggestions"></div></label>
+          </div>
+          <div class="form-bottom"><button class="button button-orange" id="findRide"><span>Find my ride</span><span class="button-arrow"></span></button></div>
+        </div>
+        <div class="booking-aside"></div>
+      </div>
+      <div class="booking-foot"><span><i></i> Prices shown upfront. No surprises later.</span><span>Need a little help? <a href="/#help">We’re right here </a></span></div>
+    </div></section>
+
+
+</main><footer class="footer"><div class="section-wrap"><a href="/">Mileway home</a><a href="/profile/">My rides</a></div></footer>  <div class="modal-backdrop" id="modal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-kicker"><span></span> YOUR RIDE, YOUR WAY</div><h2 id="modalTitle">Let’s find your ride.</h2><p id="modalIntro">Enter your pickup and drop-off to see available rides.</p><div id="modalContent"></div><div class="modal-message" id="modalMessage"></div></section></div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/src/main.js"></script>
+</body></html>

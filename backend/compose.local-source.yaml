@@ -1,0 +1,7 @@
+# Opt-in LOCAL testing only; avoids reverting manually updated source on API recreation.
+# No credentials or key aliases in this override.
+services:
+  api:
+    volumes:
+      - ./src:/app/src:ro
+      - ./db:/app/db:ro
