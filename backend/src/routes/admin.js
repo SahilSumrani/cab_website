@@ -1,5 +1,6 @@
 import {q,tx,one,parse,uuid,phone,fail,limit,event,audit} from '../core.js';
 import { z } from 'zod';
+import { sendRidePush } from '../push.js';
 export function registerAdminRoutes(api,{customer,admin,driver,text,idParam,pagination,sent,active,trackable,expire,transition,rideSelect}){
 api.get('/admin/rides',admin,async(req,res)=>{await expire();const p=parse(pagination.extend({status:z.enum([...active,'completed','cancelled','expired','rejected']).optional()}),req.query);sent(res,(await q(rideSelect+' WHERE ($1::text IS NULL OR r.status=$1) ORDER BY r.created_at DESC LIMIT $2 OFFSET $3',[p.status||null,p.limit,p.offset])).rows)});
 api.post('/admin/rides/:id/accept',admin,async(req,res)=>sent(res,await transition(idParam(req),req.user,['pending'],'accepted')));
@@ -15,7 +16,7 @@ api.post('/admin/rides/:id/assign',admin,async(req,res)=>{
    if(!d||!d.available||!d.verified||!d.active||d.disabled||d.category_id!==r.category_id)fail(409,'Driver or compatible vehicle unavailable');
    const result=one(await query("UPDATE rides SET driver_id=$2,vehicle_id=$3,status='assigned',updated_at=now() WHERE id=$1 RETURNING id,status,driver_id,vehicle_id",[id,driverId,d.vehicle_id]));
    await event(query,id,req.user.id,'assigned');await audit(query,req.user.id,'ride.assign',id);return result;
- });sent(res,result);
+ });void sendRidePush(q,id,'assigned').catch(error=>console.error('Ride push failed:',error.code||error.name));sent(res,result);
 });
 const amounts=z.number().int().min(0).max(1000000);
 api.put('/admin/tariffs/:id',admin,async(req,res)=>{const b=parse(z.strictObject({basePaise:amounts,perKmPaise:amounts,perMinutePaise:amounts,minimumPaise:amounts,bookingFeePaise:amounts,enabled:z.boolean()}),req.body),id=idParam(req);const t=await tx(async query=>{const r=one(await query('INSERT INTO tariffs(category_id,base_paise,per_km_paise,per_minute_paise,minimum_paise,booking_fee_paise,enabled) VALUES($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(category_id) DO UPDATE SET base_paise=EXCLUDED.base_paise,per_km_paise=EXCLUDED.per_km_paise,per_minute_paise=EXCLUDED.per_minute_paise,minimum_paise=EXCLUDED.minimum_paise,booking_fee_paise=EXCLUDED.booking_fee_paise,enabled=EXCLUDED.enabled,version=tariffs.version+1 RETURNING *',[id,b.basePaise,b.perKmPaise,b.perMinutePaise,b.minimumPaise,b.bookingFeePaise,b.enabled]));await audit(query,req.user.id,'tariff.update',id);return r});sent(res,t)});

@@ -9,3 +9,10 @@ self.addEventListener('fetch',event=>{
   if(request.mode==='navigate')event.respondWith(fetch(request).catch(()=>caches.match('/offline.html')));
   else if(STATIC.includes(url.pathname))event.respondWith(caches.match(request).then(cached=>cached||fetch(request)));
 });
+self.addEventListener('push',event=>{
+  let data={};try{data=event.data?.json()||{}}catch{}
+  const rideId=new URL(data.url||'/',self.location.origin);
+  if(rideId.origin!==self.location.origin||!rideId.pathname.startsWith('/track/'))return;
+  event.waitUntil(self.registration.showNotification(String(data.title||'Mileway ride update').slice(0,80),{body:String(data.body||'Your ride status changed.').slice(0,160),icon:'/app-icon.svg',data:{url:rideId.pathname+rideId.search}}));
+});
+self.addEventListener('notificationclick',event=>{event.notification.close();const url=event.notification.data?.url||'/profile/';event.waitUntil(self.clients.openWindow(url));});
