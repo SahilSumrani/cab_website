@@ -8,6 +8,31 @@ import { Shell, useSession } from '../components';
 import { createQuotePayload } from '../quote-payload.mjs';
 import { MapPin, Navigation } from 'lucide-react';
 const DRAFT = 'mileway:next-route:v1';
+const vehicleShapes = {
+  hatchback: {
+    body: 'M8 35v-4q0-2 4-3l13-2 9-10q2-3 6-3h17q4 0 7 4l7 9 14 2q5 1 6 5v6h-9a8 8 0 0 0-16 0H33a8 8 0 0 0-16 0H8z',
+    windows: 'M29 25l8-9q1-1 4-1h11v10zm26-10h2q3 0 5 3l5 7H55z',
+  },
+  sedan: {
+    body: 'M7 35v-4q0-2 5-3l19-2 8-8q3-3 7-3h12q4 0 7 3l8 9 13 1q5 1 6 5v6h-9a8 8 0 0 0-16 0H33a8 8 0 0 0-16 0H7z',
+    windows: 'M35 25l7-8q1-1 4-1h10v9zm24-9h1q3 0 5 3l5 6H59z',
+  },
+  suv: {
+    body: 'M7 35v-5q0-2 5-3l14-2 4-12q1-3 5-3h23q4 0 6 4l5 11 15 2q5 1 6 5v7h-9a8 8 0 0 0-16 0H33a8 8 0 0 0-16 0H7z',
+    windows: 'M29 23l3-10q0-1 2-1h11v11zm20-11h9q2 0 3 2l4 9H49z',
+  },
+} as const;
+function VehicleIllustration({ category }: { category: string }) {
+  const type = category === 'sedan' || category === 'suv' ? category : 'hatchback';
+  const shape = vehicleShapes[type];
+  return <svg viewBox="0 0 96 52" width="76" height="56" style={{ flex: 'none', width: 'clamp(58px, 6vw, 76px)', height: 'auto' }} aria-hidden="true" focusable="false">
+    <ellipse cx="49" cy="43" rx="39" ry="3" fill="#dce6df" />
+    <path d={shape.body} fill="#146c55" />
+    <path d={shape.windows} fill="#d9f0e2" />
+    <path d="M7 34h5m75-1h3" fill="none" stroke="#f4d781" strokeWidth="2" strokeLinecap="round" />
+    {[25, 73].map(x => <g key={x}><circle cx={x} cy="38" r="7" fill="#142a27" /><circle cx={x} cy="38" r="3" fill="#b7edce" /></g>)}
+  </svg>;
+}
 function readRoute(): { pickup: Place; dropoff: Place } | null { try { const d = JSON.parse(sessionStorage.getItem(DRAFT) || 'null') as { createdAt: number; pickup: Place; dropoff: Place } | null; if (!d || Date.now() - d.createdAt > 600000 || Date.now() < d.createdAt || ![d.pickup, d.dropoff].every(p => p && Number.isFinite(p.lat) && Math.abs(p.lat) <= 90 && Number.isFinite(p.lng) && Math.abs(p.lng) <= 180 && typeof p.address === 'string')) { sessionStorage.removeItem(DRAFT); return null; } return d; } catch { return null; } }
 export function RouteSearch({ landing = false }: { landing?: boolean }) {
   const [pickup, setPickup] = useState<Place | null>(null), [dropoff, setDropoff] = useState<Place | null>(null), [error, setError] = useState('');
@@ -33,7 +58,7 @@ export function Booking() {
     <section className="panel fare-panel">
       <p role="alert" className="error">{error}</p>
       {busy && <div aria-busy="true" aria-label="Loading fares">{[1, 2, 3].map(i => <div className="skeleton-row" key={i} />)}</div>}
-      {!busy && step === 'choose' && <><h2>Choose your ride</h2>{result?.options.map(option => <button className="vehicle-option" type="button" key={option.quoteId} onClick={() => { setSelected(option); setStep('review'); }}><img src={'/vehicles/' + ({ auto: 'auto', bike: 'bike', hatchback: 'mini', sedan: 'prime', suv: 'suv' }[option.category] ?? 'mini') + '.png'} alt="" width={76} height={56} /><span><strong>{option.name}</strong><small>{option.seats} seats. Subject to assignment.</small></span><strong>{money(option.farePaise)}</strong></button>)}{result && !result.options.length && <p>No priced vehicle options are available for this route.</p>}{!result && <button className="primary" type="button" onClick={() => void quote()}>Retry fare search</button>}</>}
+      {!busy && step === 'choose' && <><h2>Choose your ride</h2>{result?.options.map(option => <button className="vehicle-option" type="button" key={option.quoteId} onClick={() => { setSelected(option); setStep('review'); }}><VehicleIllustration category={option.category} /><span><strong>{option.name}</strong><small>{option.seats} seats. Subject to assignment.</small></span><strong>{money(option.farePaise)}</strong></button>)}{result && !result.options.length && <p>No priced vehicle options are available for this route.</p>}{!result && <button className="primary" type="button" onClick={() => void quote()}>Retry fare search</button>}</>}
       {!busy && selected && ['review', 'confirm'].includes(step) && <><h2>{step === 'confirm' ? 'Confirm your request' : selected.name}</h2><strong className="fare-total">{money(selected.farePaise)}</strong><dl className="fare-breakdown">{Object.entries(selected.components ?? {}).map(([key, value]) => <div key={key}><dt>{key.replace(/Paise$/, '').replace(/([A-Z])/g, ' $1')}</dt><dd>{money(value)}</dd></div>)}</dl><p>{result?.disclaimer}</p><p>Payment arrangements require operator confirmation. Online payment is not configured.</p><p role="status">{expired ? 'Your estimate expired. Refresh to continue.' : `Estimate valid for ${Math.max(0, Math.ceil((new Date(selected.expiresAt).getTime() - clock) / 1000))} seconds.`}</p><button className="primary" type="button" disabled={session.loading} onClick={async () => { if (expired) { await quote(); return; } if (step === 'review') { setStep(user ? 'confirm' : 'login'); return; } setBusy(true); try { const data = await api<Ride>('/rides', { quoteId: selected.quoteId }); setRide(data); sessionStorage.removeItem(DRAFT); setStep('done'); } catch (e) { setError(errorText(e)); } finally { setBusy(false); } }}>{expired ? 'Refresh fare' : step === 'review' ? 'Continue' : 'Request ride'}</button><button className="secondary" type="button" onClick={() => setStep('choose')}>Change vehicle</button></>}
       {!busy && step === 'login' && <Login customerBooking onDone={verified => { if (verified.role !== 'customer') { setError('Use a customer account to request a ride.'); return; } setUser(verified); if (selected && new Date(selected.expiresAt).getTime() <= Date.now()) { setError('Your estimate expired during sign-in. Refresh before requesting.'); void quote(); } else setStep('confirm'); }} />}
       {step === 'done' && ride && <><h2>Awaiting operator confirmation</h2><p>Your request is saved. A driver has not been confirmed yet.</p><p>Reference: {ride.id}</p><p>Request window ends {new Date(ride.deadline).toLocaleTimeString('en-IN')}.</p><a className="primary" href={'/track/?ride=' + encodeURIComponent(ride.id)}>View booking status</a></>}
