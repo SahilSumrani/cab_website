@@ -4,9 +4,15 @@ import { registerOperationsRoutes } from '../backend/src/routes/operations.js';
 
 test('operations endpoints report only observed data and unavailable delivery', async () => {
   const handlers = new Map();
-  const api = { get(path, ...chain) { handlers.set(path, chain.at(-1)); } };
-  const sent = (res, data) => { res.body = data; };
-  const q = async sql => {
+  const api = {
+    get(path, ...chain) {
+      handlers.set(path, chain.at(-1));
+    },
+  };
+  const sent = (res, data) => {
+    res.body = data;
+  };
+  const q = async (sql) => {
     if (sql.startsWith('SELECT status')) return { rows: [{ status: 'completed', count: 2 }] };
     if (sql.startsWith('SELECT c.name')) return { rows: [{ name: 'Sedan', count: 2 }] };
     if (sql.includes('sum(q.fare_paise)')) return { rows: [{ amount: '46000' }] };

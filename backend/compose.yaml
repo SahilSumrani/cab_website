@@ -11,18 +11,27 @@ services:
       - pgdata:/var/lib/postgresql/data
       - ./deploy/db/10-app-role.sh:/docker-entrypoint-initdb.d/10-app-role.sh:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U cab -d cab"]
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U cab -d cab']
       interval: 5s
       timeout: 3s
       retries: 20
   redis:
     image: redis:7-alpine
     restart: unless-stopped
-    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    command:
+      [
+        'redis-server',
+        '--appendonly',
+        'yes',
+        '--maxmemory',
+        '256mb',
+        '--maxmemory-policy',
+        'noeviction',
+      ]
     volumes:
       - redisdata:/data
     healthcheck:
-      test: ["CMD","redis-cli","ping"]
+      test: ['CMD', 'redis-cli', 'ping']
       interval: 5s
       timeout: 3s
       retries: 15
@@ -35,19 +44,26 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    command: ["node","src/migrate.js"]
+    command: ['node', 'src/migrate.js']
   api:
     build: .
     restart: unless-stopped
     environment:
       NODE_ENV: ${NODE_ENV:-production}
       APP_ORIGIN: ${APP_ORIGIN:?set APP_ORIGIN}
+      APP_ORIGINS: ${APP_ORIGINS:-}
       TRUST_PROXY: ${TRUST_PROXY:-1}
       OTP_SECRET: ${OTP_SECRET:?set OTP_SECRET}
       OTP_DEMO: ${OTP_DEMO:-false}
       GOOGLE_MAPS_SERVER_KEY: ${GOOGLE_MAPS_SERVER_KEY:-}
       MSG91_AUTH_KEY: ${MSG91_AUTH_KEY:-}
       MSG91_TEMPLATE_ID: ${MSG91_TEMPLATE_ID:-}
+      OTP_WHATSAPP_PROVIDER: ${OTP_WHATSAPP_PROVIDER:-msg91}
+      MSG91_WHATSAPP_NUMBER: ${MSG91_WHATSAPP_NUMBER:-}
+      MSG91_WHATSAPP_TEMPLATE: ${MSG91_WHATSAPP_TEMPLATE:-}
+      MSG91_WHATSAPP_LANGUAGE: ${MSG91_WHATSAPP_LANGUAGE:-}
+      MSG91_WHATSAPP_NAMESPACE: ${MSG91_WHATSAPP_NAMESPACE:-}
+      MSG91_WHATSAPP_COMPONENTS_JSON: ${MSG91_WHATSAPP_COMPONENTS_JSON:-}
       META_GRAPH_VERSION: ${META_GRAPH_VERSION:-}
       META_PHONE_NUMBER_ID: ${META_PHONE_NUMBER_ID:-}
       META_ACCESS_TOKEN: ${META_ACCESS_TOKEN:-}
@@ -66,9 +82,15 @@ services:
       migrate:
         condition: service_completed_successfully
     ports:
-      - "127.0.0.1:8080:8080"
+      - '127.0.0.1:8080:8080'
     healthcheck:
-      test: ["CMD","node","-e","fetch('http://127.0.0.1:8080/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:8080/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
       interval: 30s
       timeout: 10s
       retries: 4

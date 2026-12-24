@@ -1,17 +1,26 @@
-export function metresBetween(a,b) {
+export function metresBetween(a, b) {
   const r = Math.PI / 180;
-  const x = Math.sin((b.lat-a.lat)*r/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2;
-  return 6371000 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(Math.max(0,1-x)));
+  const x =
+    Math.sin(((b.lat - a.lat) * r) / 2) ** 2 +
+    Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lng - a.lng) * r) / 2) ** 2;
+  return 6371000 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(Math.max(0, 1 - x)));
 }
 export function validateTelemetry(next, previous, now = Date.now()) {
-  if (!Number.isSafeInteger(next.clientTs) || next.clientTs > now + 10000 || now - next.clientTs > 30000) return 'Location timestamp is stale or invalid';
+  if (
+    !Number.isSafeInteger(next.clientTs) ||
+    next.clientTs > now + 10000 ||
+    now - next.clientTs > 30000
+  )
+    return 'Location timestamp is stale or invalid';
   if (next.accuracy > 100) return 'Location accuracy is too low; wait for a better GPS signal';
   if (previous && next.clientTs <= previous.clientTs) return 'Older location ignored';
-  if (previous && next.sessionId === previous.sessionId && next.seq <= previous.seq) return 'Older location ignored';
+  if (previous && next.sessionId === previous.sessionId && next.seq <= previous.seq)
+    return 'Older location ignored';
   if (previous && now - Date.parse(previous.recordedAt) < 30000) {
-    const seconds = (next.clientTs - previous.clientTs)/1000;
-    const travel = metresBetween(previous,next) - previous.accuracy - next.accuracy;
-    if (seconds > 0 && travel / seconds > 70) return 'Location jump rejected; wait for a stable GPS signal';
+    const seconds = (next.clientTs - previous.clientTs) / 1000;
+    const travel = metresBetween(previous, next) - previous.accuracy - next.accuracy;
+    if (seconds > 0 && travel / seconds > 70)
+      return 'Location jump rejected; wait for a stable GPS signal';
   }
   return null;
 }

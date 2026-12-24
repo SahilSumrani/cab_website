@@ -1,54 +1,284 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f4f3ee" />
-  <meta name="description" content="Book your Delhi NCR cab with Mileway. Check a route estimate before confirming your ride." />
-  <title>Mileway — Better rides around Delhi NCR</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/src/style.css" />
-<link rel="stylesheet" href="/src/redesign.css"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/app-icon.svg" type="image/svg+xml"></head>
-<body>
-  <div class="announcement"><span class="pulse"></span> Your city, your pace. Rides that just make sense. <span class="announcement-right">Serving Delhi NCR <span></span></span></div>
-  <header class="nav wrap">
-    <a class="brand" href="#top" aria-label="Mileway home"><span class="brand-mark">m.</span><span>mileway<span class="brand-period">.</span></span></a>
-    <nav class="nav-links"><a href="#how">How it works</a><a href="#why">Why Mileway</a><a href="#help">Help</a><a href="/profile/">My rides</a></nav>
-    <div class="nav-actions"><button class="text-button" id="loginNav">Log in</button><a class="button button-dark nav-book" href="#book">Book a ride <span></span></a><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button></div>
-  </header>
-
-  <main id="top">
-<section class="hero wrap"><div class="hero-copy"><h1>Your city.<br>Your plans.<br><mark>Your Mileway.</mark></h1><p class="hero-sub">A better way to get around Delhi NCR.<br>Choose your route. See your estimate. Request your ride.</p></div></section>
-    <section class="booking-section" id="book"><div class="wrap booking-wrap">
-      <div class="section-kicker"><span>01</span> LET’S GET YOU THERE</div>
-      <div class="booking-heading"><div><h2>Where to?</h2><p>Book a local cab</p></div><div class="booking-trust"><span>Delhi NCR rides</span></div></div>
-      <div class="booking-card">
-        <div class="trip-form">
-          <div class="location-fields"><span class="route-rail"><i></i><b></b><i></i></span>
-            <label class="location-field"><span class="field-label">Pickup location</span><input id="pickupInput" autocomplete="off" placeholder="Where should we pick you up?" /><span class="location-pin pickup-pin">⌖</span><div class="suggestions" id="pickupSuggestions"></div></label>
-            <div class="field-divider"></div>
-            <label class="location-field"><span class="field-label">Destination</span><input id="dropoffInput" autocomplete="off" placeholder="Where are you headed?" /><span class="location-pin drop-pin">⌖</span><div class="suggestions" id="dropoffSuggestions"></div></label>
-          </div>
-          <div class="form-bottom"><button class="button button-orange" id="findRide"><span>Find my ride</span><span class="button-arrow"></span></button></div>
-        </div>
-        <div class="booking-aside"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f3ee" />
+    <meta
+      name="description"
+      content="Book your Delhi NCR cab with Mileway. Check a route estimate before confirming your ride."
+    />
+    <title>Mileway — Better rides around Delhi NCR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/redesign.css" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/app-icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="announcement">
+      <span class="pulse"></span> Your city, your pace. Rides that just make sense.
+      <span class="announcement-right">Serving Delhi NCR <span></span></span>
+    </div>
+    <header class="nav wrap">
+      <a class="brand" href="#top" aria-label="Mileway home"
+        ><span class="brand-mark">m.</span
+        ><span>mileway<span class="brand-period">.</span></span></a
+      >
+      <nav class="nav-links">
+        <a href="#how">How it works</a><a href="#why">Why Mileway</a><a href="#help">Help</a
+        ><a href="/profile/">My rides</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="text-button" id="loginNav">Log in</button
+        ><a class="button button-dark nav-book" href="#book">Book a ride <span></span></a
+        ><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
       </div>
-      <div class="booking-foot"><span><i></i> Prices shown upfront. No surprises later.</span><span>Need a little help? <a href="#help">We’re right here </a></span></div>
-    </div></section>
+    </header>
 
+    <main id="top">
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <h1>Your city.<br />Your plans.<br /><mark>Your Mileway.</mark></h1>
+          <p class="hero-sub">
+            A better way to get around Delhi NCR.<br />Choose your route. See your estimate.
+            Request your ride.
+          </p>
+        </div>
+      </section>
+      <section class="booking-section" id="book">
+        <div class="wrap booking-wrap">
+          <div class="section-kicker"><span>01</span> LET’S GET YOU THERE</div>
+          <div class="booking-heading">
+            <div>
+              <h2>Where to?</h2>
+              <p>Book a local cab</p>
+            </div>
+            <div class="booking-trust"><span>Delhi NCR rides</span></div>
+          </div>
+          <div class="booking-card">
+            <div class="trip-form">
+              <div class="location-fields">
+                <span class="route-rail"><i></i><b></b><i></i></span>
+                <label class="location-field"
+                  ><span class="field-label">Pickup location</span
+                  ><input
+                    id="pickupInput"
+                    autocomplete="off"
+                    placeholder="Where should we pick you up?" /><span
+                    class="location-pin pickup-pin"
+                    >⌖</span
+                  >
+                  <div class="suggestions" id="pickupSuggestions"></div
+                ></label>
+                <div class="field-divider"></div>
+                <label class="location-field"
+                  ><span class="field-label">Destination</span
+                  ><input
+                    id="dropoffInput"
+                    autocomplete="off"
+                    placeholder="Where are you headed?" /><span class="location-pin drop-pin"
+                    >⌖</span
+                  >
+                  <div class="suggestions" id="dropoffSuggestions"></div
+                ></label>
+              </div>
+              <div class="form-bottom">
+                <button class="button button-orange" id="findRide">
+                  <span>Find my ride</span><span class="button-arrow"></span>
+                </button>
+              </div>
+            </div>
+            <div class="booking-aside"></div>
+          </div>
+          <div class="booking-foot">
+            <span><i></i> Prices shown upfront. No surprises later.</span
+            ><span>Need a little help? <a href="#help">We’re right here </a></span>
+          </div>
+        </div>
+      </section>
 
-<section class="intro section-wrap"><h2>Big city.<br>One less thing to plan.</h2><div><p>From your everyday commute to a trip across town, start with a fare estimate that follows your route.</p><p>Search as a guest. Sign in when you’re ready to request a ride. Our team takes care of confirming and assigning your driver.</p></div></section>
-<section class="city-story section-wrap" id="why"><div class="city-photo"><img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1000&q=85" alt="India Gate in New Delhi" loading="eager"></div><div class="city-copy"><h2>Made for the<br>way you move<br>in <em>Delhi NCR.</em></h2><p>Your pickup and destination are checked against our enabled service area. Search your route to see whether a ride is available.</p><a class="button button-dark" href="#book">Check my route</a></div></section>
-<section class="fare-story section-wrap"><div><h2>A clear estimate.<br>Before you commit.</h2><p>Your route, travel time and selected vehicle category determine the estimate. Review it before requesting a ride.</p><p class="disclosure">Tolls, parking and taxes are not included in the current estimate. Your operator confirms applicable extras.</p></div><img class="editorial-art" src="/illustrations/fare.svg" alt="Original illustration of a fare receipt and route" loading="eager"></section>
-<section class="journey-section" id="how"><div class="section-wrap"><h2>From “where to?”<br>to on your way.</h2><div class="journey-layout"><img src="/illustrations/booking.svg" alt="Original illustration of a phone with a pickup and destination route" loading="eager"><div class="journey-steps"><article><h3>Find your route</h3><p>Select your pickup and drop-off from the address suggestions. Compare the available vehicle estimates.</p></article><article><h3>Make it your ride</h3><p>Verify your phone by WhatsApp or SMS and send your booking request. No sign-in needed to check the estimate.</p></article><article><h3>We’ll confirm your driver</h3><p>Follow the request status in your account. Requests have a 30 minute acceptance window; you do not need to wait the full window.</p></article></div></div></div></section>
-<section class="ride-care section-wrap"><img class="editorial-art" src="/illustrations/ride.svg" alt="Original illustration of a Mileway car with a verified shield" loading="eager"><div><h2>Your journey,<br>in view.</h2><p>Once assigned, your ride details show the driver and vehicle. Ride updates display the driver’s latest available location when they share it.</p><a class="button button-dark" href="/profile/">Go to my rides</a></div></section>
-<section class="faq-section section-wrap" id="help"><h2>A few things<br>before you go.</h2><div class="faqs"><details><summary>Do I need an account to check a fare?</summary><p>No. Search your route and view estimates first. Phone verification is required when you request the ride.</p></details><details><summary>How is the estimate calculated?</summary><p>The server uses the route distance, duration and configured vehicle tariff. Tolls, parking and taxes are excluded from the current estimate.</p></details><details><summary>When will my ride be confirmed?</summary><p>Operations reviews your request and assigns an available compatible driver. The acceptance window is up to 30 minutes. Confirmation is not guaranteed.</p></details><details><summary>Can I cancel a ride?</summary><p>You can cancel before the trip starts from your ride details.</p></details><details><summary>Where can I see driver updates?</summary><p>Open My rides and select an active assigned ride. Location is shown only when a recent driver update is available.</p></details></div></section>
-<section class="closing"><div class="section-wrap"><h2>Wherever today takes you,<br>start with Mileway.</h2><a class="button button-dark" href="#book">Find my ride</a></div></section>
-</main><footer class="footer"><div class="section-wrap footer-grid"><a class="brand" href="#top"><span class="brand-mark">m.</span><span>mileway.</span></a><div><h3>Ride with us</h3><a href="#book">Book a ride</a><a href="#how">How booking works</a><a href="/profile/">My account</a></div><div><h3>Here to help</h3><a href="#help">Booking questions</a><a href="/profile/">Manage my rides</a></div><div><h3>For our team</h3><a href="/driver/">Driver portal</a><a href="/admin/">Operations</a></div><div class="footer-bottom"><span>Delhi NCR cab booking</span><span>© Mileway 2026</span></div></div></footer>
-  <div class="modal-backdrop" id="modal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-kicker"><span></span> YOUR RIDE, YOUR WAY</div><h2 id="modalTitle">Let’s find your ride.</h2><p id="modalIntro">Enter your pickup and drop-off to see available rides.</p><div id="modalContent"></div><div class="modal-message" id="modalMessage"></div></section></div>
-  <div class="toast" id="toast"></div>
-  <script type="module" src="/src/main.js"></script>
-</body>
+      <section class="intro section-wrap">
+        <h2>Big city.<br />One less thing to plan.</h2>
+        <div>
+          <p>
+            From your everyday commute to a trip across town, start with a fare estimate that
+            follows your route.
+          </p>
+          <p>
+            Search as a guest. Sign in when you’re ready to request a ride. Our team takes care of
+            confirming and assigning your driver.
+          </p>
+        </div>
+      </section>
+      <section class="city-story section-wrap" id="why">
+        <div class="city-photo">
+          <img
+            src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1000&q=85"
+            alt="India Gate in New Delhi"
+            loading="eager"
+          />
+        </div>
+        <div class="city-copy">
+          <h2>Made for the<br />way you move<br />in <em>Delhi NCR.</em></h2>
+          <p>
+            Your pickup and destination are checked against our enabled service area. Search your
+            route to see whether a ride is available.
+          </p>
+          <a class="button button-dark" href="#book">Check my route</a>
+        </div>
+      </section>
+      <section class="fare-story section-wrap">
+        <div>
+          <h2>A clear estimate.<br />Before you commit.</h2>
+          <p>
+            Your route, travel time and selected vehicle category determine the estimate. Review it
+            before requesting a ride.
+          </p>
+          <p class="disclosure">
+            Tolls, parking and taxes are not included in the current estimate. Your operator
+            confirms applicable extras.
+          </p>
+        </div>
+        <img
+          class="editorial-art"
+          src="/illustrations/fare.svg"
+          alt="Original illustration of a fare receipt and route"
+          loading="eager"
+        />
+      </section>
+      <section class="journey-section" id="how">
+        <div class="section-wrap">
+          <h2>From “where to?”<br />to on your way.</h2>
+          <div class="journey-layout">
+            <img
+              src="/illustrations/booking.svg"
+              alt="Original illustration of a phone with a pickup and destination route"
+              loading="eager"
+            />
+            <div class="journey-steps">
+              <article>
+                <h3>Find your route</h3>
+                <p>
+                  Select your pickup and drop-off from the address suggestions. Compare the
+                  available vehicle estimates.
+                </p>
+              </article>
+              <article>
+                <h3>Make it your ride</h3>
+                <p>
+                  Verify your phone by WhatsApp or SMS and send your booking request. No sign-in
+                  needed to check the estimate.
+                </p>
+              </article>
+              <article>
+                <h3>We’ll confirm your driver</h3>
+                <p>
+                  Follow the request status in your account. Requests have a 30 minute acceptance
+                  window; you do not need to wait the full window.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="ride-care section-wrap">
+        <img
+          class="editorial-art"
+          src="/illustrations/ride.svg"
+          alt="Original illustration of a Mileway car with a verified shield"
+          loading="eager"
+        />
+        <div>
+          <h2>Your journey,<br />in view.</h2>
+          <p>
+            Once assigned, your ride details show the driver and vehicle. Ride updates display the
+            driver’s latest available location when they share it.
+          </p>
+          <a class="button button-dark" href="/profile/">Go to my rides</a>
+        </div>
+      </section>
+      <section class="faq-section section-wrap" id="help">
+        <h2>A few things<br />before you go.</h2>
+        <div class="faqs">
+          <details>
+            <summary>Do I need an account to check a fare?</summary>
+            <p>
+              No. Search your route and view estimates first. Phone verification is required when
+              you request the ride.
+            </p>
+          </details>
+          <details>
+            <summary>How is the estimate calculated?</summary>
+            <p>
+              The server uses the route distance, duration and configured vehicle tariff. Tolls,
+              parking and taxes are excluded from the current estimate.
+            </p>
+          </details>
+          <details>
+            <summary>When will my ride be confirmed?</summary>
+            <p>
+              Operations reviews your request and assigns an available compatible driver. The
+              acceptance window is up to 30 minutes. Confirmation is not guaranteed.
+            </p>
+          </details>
+          <details>
+            <summary>Can I cancel a ride?</summary>
+            <p>You can cancel before the trip starts from your ride details.</p>
+          </details>
+          <details>
+            <summary>Where can I see driver updates?</summary>
+            <p>
+              Open My rides and select an active assigned ride. Location is shown only when a
+              recent driver update is available.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="closing">
+        <div class="section-wrap">
+          <h2>Wherever today takes you,<br />start with Mileway.</h2>
+          <a class="button button-dark" href="#book">Find my ride</a>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="section-wrap footer-grid">
+        <a class="brand" href="#top"><span class="brand-mark">m.</span><span>mileway.</span></a>
+        <div>
+          <h3>Ride with us</h3>
+          <a href="#book">Book a ride</a><a href="#how">How booking works</a
+          ><a href="/profile/">My account</a>
+        </div>
+        <div>
+          <h3>Here to help</h3>
+          <a href="#help">Booking questions</a><a href="/profile/">Manage my rides</a>
+        </div>
+        <div>
+          <h3>For our team</h3>
+          <a href="/driver/">Driver portal</a><a href="/admin/">Operations</a>
+        </div>
+        <div class="footer-bottom">
+          <span>Delhi NCR cab booking</span><span>© Mileway 2026</span>
+        </div>
+      </div>
+    </footer>
+    <div class="modal-backdrop" id="modal" aria-hidden="true">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+        <div class="modal-kicker"><span></span> YOUR RIDE, YOUR WAY</div>
+        <h2 id="modalTitle">Let’s find your ride.</h2>
+        <p id="modalIntro">Enter your pickup and drop-off to see available rides.</p>
+        <div id="modalContent"></div>
+        <div class="modal-message" id="modalMessage"></div>
+      </section>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
